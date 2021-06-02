@@ -2,17 +2,15 @@
 
 ### Getting Started
 
+Welcome to the **Smart Docs Editor** project wiki! The editor is a standard Web Component which can be added to your Servoy application. To get going, simply open the Servoy Package Manager (SPM) in your IDE and choose the Smart Document Editor package. The component will be installed and available to place on your form.
+
+\* Please see the companion [**Smart Docs Utils API**](https://github.com/Servoy/svyUtils/wiki/Smart-Doc-Editor-Utils) module for the best documentation and examples.
+
 #### Working with documents
 
-#### Customize the Toolbar
+Like all the standard input controls, the editor can be bound to a *"Data Provider"* in your project. This means that the document contents will be automatically rendered from, and updated to any persistent data source column or session variable. In short, loading and saving documents is easy!
 
-#### Mention Tags
-
-#### PDF Export
-
-#### Working with Files/Images
-
-#### Debugging
+#### 
 
 ------
 
@@ -77,73 +75,3 @@ Standard event for all components to indicate a default action. In the case of t
 
 ##### ToolbarItems
 
-------
-
-
-
-
-
-Welcome to the smartDocumentEditor wiki!
-
-## Overview
-
-**Table of Contents**
-
-The feature-rich document editing component which can plug into your Servoy application to provid rich editing functionality and so much more!<br/>
-In combination with the svyUtils$documentEditor module it offers fields merge and printing functionalities.
-
-# Quick Start
-
-* Place the smartDocumentEditor into your form.
-* Initialize the DocumentEditor object by getting a new instance bound to the form's element.
-* Add fields into the tagBuilder
-
-```
- var docEditor
-
- function onLoad(event) {
-	// GET NE INSTANCE OF THE DOCUMENT EDITOR
-	docEditor = scopes.svyDocEditor.getInstance(elements.smartDoc);
- 
-	// POPULATE THE TAG FIELDS LIST
-	var tagBuilder = docEditor.tagBuilder(datasources.db.example_data.orders.getDataSource());
-	tagBuilder.addField('orderid');
-	tagBuilder.addField('displayAddressHTML', 'Address');
-	tagBuilder.addField('displayOrderDate', 'Order Date');
-	tagBuilder.addField('displayShippedDate', 'Shipped Date');
-	tagBuilder.addField('displayOrderTotal', 'Total');
-	tagBuilder.addField('orders_to_customers.companyname', 'Customer.Company', false);
-	tagBuilder.addField('orders_to_order_details.quantity', 'OrderDetails.Quantity');
-	tagBuilder.addField('orders_to_order_details.unitprice', 'OrderDetails.Unit Price');
-	tagBuilder.addField('orders_to_order_details.subtotal', 'OrderDetails.Subtotal');
-	tagBuilder.addField('orders_to_order_details.order_details_to_products.productname', 'Product.Name', false);
-  
-	// BUILD THE TAG LIST
-	tagBuilder.build();
- }
- 
-```
-
-
-Replace the tags in document with actual record data. Use the exporter to save the document as PDF.
-
-```
-	// MERGE TAGS WITH THE RECORD DATA
-	var displayContent = docEditor.mergeTags(record);
-
- 	// GET THE EXPORTER
-	var docExporter = docEditor.exporter();
-	
-	try { // throws an exception if the API key isn't registered.
-		var bytes = docExporter.exportToPDF();
-		if (bytes) {
-			var pdf = plugins.file.createFile('export.pdf');
-			plugins.file.writeFile(pdf,bytes);
-			plugins.file.openFile(pdf);
-		} else {
-			plugins.dialogs.showErrorDialog("Print Failed","Sorry cannot print the document.")
-		}
-	} catch (e) {
-		plugins.dialogs.showWarningDialog("Print Failed", "API Key required for export");
-	}
-```
